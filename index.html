@@ -28,6 +28,16 @@ h2{font-size:21px;font-weight:500;margin-bottom:10px}
 #publications .venue{color:var(--sub)}
 #publications .links{margin:4px 0 0}
 @media(max-width:380px){nav{gap:6px;font-size:13px}}
+
+#publications .paper-row{display:grid;grid-template-columns:196px minmax(0,1fr);align-items:center;gap:24px}
+#publications .paper-image{display:block;background:white;border-radius:4px;overflow:hidden}
+#publications .paper-image img{width:100%;height:auto;display:block}
+.dark #publications .paper-image{padding:5px}
+@media(max-width:680px){
+ #publications .paper-row{display:flex;flex-direction:column;gap:15px;align-items:stretch}
+ #publications .paper-image{width:min(78%,260px);align-self:center}
+ #publications h3{text-wrap:pretty}
+}
 </style>
 <nav><a href="#news"><span lang="en">News</span><span lang="zh">动态</span></a><a href="#research"><span lang="en">Research</span><span lang="zh">研究</span></a><a href="#publications"><span lang="en">Publications</span><span lang="zh">论文</span></a><button onclick="document.documentElement.lang=document.documentElement.lang==='en'?'zh':'en'"><span lang="en">中文</span><span lang="zh">English</span></button><button aria-pressed="false" onclick="let d=document.documentElement.classList.toggle('dark');this.setAttribute('aria-pressed',d);this.children[0].textContent=d?'☀ Day':'☾ Night';this.children[1].textContent=d?'☀ 日间':'☾ 夜间'"><span lang="en">☾ Night</span><span lang="zh">☾ 夜间</span></button></nav>
 <main><div class="intro"><div>
@@ -53,12 +63,13 @@ h2{font-size:21px;font-weight:500;margin-bottom:10px}
 <p lang="zh">我在已有的 Isaac Sim 数据合成流程中实现了域随机化，通过改变相机参数、光照、材质和物体组合，生成不同观测条件下的桌面操作场景。</p></article></div></section>
 
 <section id="publications"><h2><span lang="en">Publications</span><span lang="zh">学术论文</span></h2>
-<article>
-<h3>PHYBench: Holistic Evaluation of Physical Perception and Reasoning in Large Language Models</h3>
+<article class="paper-row">
+<a class="paper-image" href="phybench.png" aria-label="View PHYBench Figure 3 at full size"><img width="871" height="593" src="phybench.png" alt="PHYBench data curation pipeline"></a>
+<div><h3>PHYBench: Holistic Evaluation of Physical Perception and Reasoning in Large Language Models</h3>
 <div class="authors"><span>Shi Qiu</span>, <span>Shaoyang Guo</span>, …, <strong>Xiaotian Li</strong>, …, <span>Hua Xing Zhu</span></div>
 <div class="venue"><em>NeurIPS 2025, Datasets and Benchmarks Track</em></div>
 <div class="links"><a href="https://arxiv.org/abs/2504.16074"><span lang="en">Paper</span><span lang="zh">论文</span></a> · <a href="https://proceedings.neurips.cc/paper_files/paper/2025/hash/01e793f8cf5689aa0ea46a1b01071bea-Abstract-Datasets_and_Benchmarks_Track.html"><span lang="en">Proceedings</span><span lang="zh">会议论文集</span></a></div>
-</article></section>
+</div></article></section>
 
 <section id="honors"><h2><span lang="en">Honors &amp; Awards</span><span lang="zh">荣誉与奖项</span></h2>
 <div lang="en"><strong>Gold Medal</strong> · 41st Chinese Physics Olympiad National Finals</div>
